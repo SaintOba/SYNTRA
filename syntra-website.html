@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYNTRA — Worn in Memory of Where We're From</title>
+<meta name="description" content="SYNTRA is heritage-first apparel: garments built from West African textile language, cut for the everyday.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --forest: #14301F;
+    --forest-deep: #0B2015;
+    --burnt: #C1552E;
+    --burnt-bright: #DE6A3E;
+    --ivory: #F3ECDD;
+    --ivory-dim: #E7DCC4;
+    --gold: #B4863A;
+    --ink: #17150F;
+    --line: rgba(23,21,15,0.1);
+
+    --display: 'Fraunces', serif;
+    --body: 'Work Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--body);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+  a{ color: inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  ::selection{ background: var(--burnt); color: var(--ivory); }
+  button{ font-family: inherit; cursor:pointer; }
+
+  .wrap{ max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.72;
+  }
+
+  /* ---------- adire motif ---------- */
+  .adire-rule{
+    width:100%; height: 14px;
+    background-image: radial-gradient(circle, currentColor 1.6px, transparent 1.6px);
+    background-size: 16px 14px;
+    opacity: 0.35; color: var(--burnt);
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position: fixed; top:0; left:0; right:0; z-index: 50;
+    background: rgba(243,236,221,0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.wrap{ display:flex; align-items:center; justify-content:space-between; height: 76px; }
+  .logo{ font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: 0.02em; }
+  .logo span{ color: var(--burnt); }
+  .nav-links{ display:flex; gap: 36px; align-items:center; }
+  .nav-links a{
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em;
+    text-transform: uppercase; opacity: 0.75; transition: opacity 0.2s;
+  }
+  .nav-links a:hover{ opacity:1; }
+  .cart-btn{
+    display:flex; align-items:center; gap:6px;
+    font-family: var(--mono); font-size:12px; letter-spacing:0.08em;
+    text-transform:uppercase; background:none; border:1px solid var(--ink);
+    padding: 9px 16px; border-radius:2px; opacity:0.85;
+  }
+  .cart-btn:hover{ opacity:1; border-color: var(--burnt); color: var(--burnt); }
+  .cart-count{ background: var(--burnt); color:var(--ivory); border-radius:50%; width:16px; height:16px; font-size:10px; display:flex; align-items:center; justify-content:center; }
+  .menu-btn{ display:none; background:none; border:none; font-family:var(--mono); font-size:12px; }
+
+  @media (max-width: 780px){
+    .nav-links{
+      position: fixed; top:76px; left:0; right:0;
+      flex-direction: column; align-items: flex-start;
+      background: var(--ivory); padding: 24px 32px 32px; gap: 22px;
+      border-bottom: 1px solid var(--line);
+      transform: translateY(-8px); opacity: 0; pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .nav-links.open{ transform: translateY(0); opacity:1; pointer-events:auto; }
+    .menu-btn{ display:block; }
+  }
+
+  /* ================= BRAND WORLD ================= */
+
+  .hero{
+    min-height: 100svh;
+    display:flex; flex-direction:column; justify-content:center;
+    background: var(--forest); color: var(--ivory);
+    position: relative; padding-top: 76px; overflow: hidden;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background-image: radial-gradient(circle, var(--ivory) 1px, transparent 1px);
+    background-size: 34px 34px; opacity: 0.06;
+  }
+  .hero-inner{ position:relative; padding: 90px 0 70px; }
+  .hero .eyebrow{ color: var(--burnt-bright); opacity:1; margin-bottom: 22px; }
+  .hero h1{
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(42px, 8vw, 108px); line-height: 0.98;
+    letter-spacing: -0.01em; max-width: 15ch;
+  }
+  .hero h1 em{ font-style: italic; font-weight: 300; color: var(--burnt-bright); }
+  .hero-sub{ display:flex; justify-content:space-between; align-items:flex-end; gap: 40px; margin-top: 48px; flex-wrap: wrap; }
+  .hero-sub p{ max-width: 46ch; font-size: 17px; opacity: 0.82; }
+  .hero-scroll{ font-family: var(--mono); font-size:12px; letter-spacing:0.1em; opacity:0.6; text-transform:uppercase; display:flex; align-items:center; gap:10px; }
+  .hero-scroll::after{ content:""; width:24px; height:1px; background: var(--ivory); animation: pulse-line 1.8s ease-in-out infinite; }
+  @keyframes pulse-line{ 0%,100%{ width:24px; opacity:0.6;} 50%{ width:40px; opacity:1;} }
+
+  .strip{
+    background: var(--burnt); color: var(--forest-deep);
+    overflow:hidden; white-space:nowrap; padding: 12px 0;
+    font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .strip-track{ display:inline-block; animation: scroll-strip 26s linear infinite; }
+  .strip-track span{ margin: 0 26px; }
+  @keyframes scroll-strip{ from{ transform: translateX(0);} to{ transform: translateX(-50%);} }
+
+  .philosophy{ padding: 130px 0; background: var(--ivory); }
+  .philosophy .wrap{ display:grid; grid-template-columns: 0.9fr 1.4fr; gap: 80px; }
+  .philosophy h2{ font-family: var(--display); font-weight: 500; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.12; }
+  .philosophy-body p{ font-size: 18px; max-width: 56ch; margin-bottom: 22px; opacity: 0.85; }
+  .philosophy-body p:first-child{ font-size: 20px; color: var(--ink); opacity:1; }
+  .stat-row{ display:flex; gap:56px; margin-top: 48px; flex-wrap:wrap; }
+  .stat-row div strong{ display:block; font-family: var(--display); font-size: 34px; color: var(--burnt); }
+  .stat-row div span{ font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.65; }
+  @media (max-width: 860px){ .philosophy .wrap{ grid-template-columns: 1fr; gap: 40px; } }
+
+  .heritage{ padding: 130px 0; background: var(--ivory); position: relative; }
+  .heritage .wrap{ display:grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items:center; }
+  .heritage-visual{
+    aspect-ratio: 4/5;
+    background: linear-gradient(160deg, var(--burnt) 0%, var(--gold) 55%, var(--forest) 100%);
+    position: relative; overflow:hidden;
+  }
+  .heritage-visual::before{
+    content:""; position:absolute; inset:0;
+    background-image: radial-gradient(circle, var(--forest-deep) 2px, transparent 2px);
+    background-size: 22px 22px; opacity: 0.18;
+  }
+  .heritage-text h2{ font-family: var(--display); font-weight: 500; font-size: clamp(28px, 3.2vw, 42px); margin-bottom: 24px; line-height: 1.15; }
+  .heritage-text p{ font-size: 17px; opacity: 0.82; margin-bottom: 18px; max-width: 52ch; }
+  @media (max-width: 860px){ .heritage .wrap{ grid-template-columns:1fr; gap: 40px; } .heritage-visual{ order:-1; } }
+
+  /* ================= STORE WORLD ================= */
+  /* Visually distinct from the brand section: brighter, denser, functional — reads as "the shop" */
+
+  .store{
+    background: #FFFDF8;
+    padding: 100px 0 130px;
+    border-top: 6px solid var(--forest-deep);
+  }
+  .store-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom: 44px; gap: 24px; flex-wrap:wrap;
+  }
+  .store-head h2{
+    font-family: var(--display); font-weight: 500;
+    font-size: clamp(30px, 4vw, 50px);
+  }
+  .store-head .eyebrow{ color: var(--burnt); opacity:1; }
+
+  .filters{
+    display:flex; gap: 10px; margin-bottom: 40px; flex-wrap:wrap;
+  }
+  .filter-btn{
+    font-family: var(--mono); font-size: 12px; letter-spacing:0.06em; text-transform:uppercase;
+    background:none; border: 1px solid var(--line); padding: 9px 16px; border-radius: 20px;
+    opacity: 0.7; transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover{
+    border-color: var(--burnt); color: var(--burnt); opacity:1;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .card{
+    background: #fff;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display:flex; flex-direction:column;
+  }
+  .card:hover{ transform: translateY(-4px); box-shadow: 0 16px 32px rgba(23,21,15,0.08); }
+  .card-swatch{
+    width: 100%; aspect-ratio: 4/5;
+    position: relative;
+  }
+  .card-swatch::after{
+    content: "View Details";
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    background: rgba(11,32,21,0.55); color:var(--ivory);
+    font-family: var(--mono); font-size: 12px; letter-spacing:0.08em; text-transform:uppercase;
+    opacity: 0; transition: opacity 0.25s ease;
+  }
+  .card:hover .card-swatch::after{ opacity: 1; }
+  .card-body{ padding: 20px 20px 24px; }
+  .card-body .cat{ font-family: var(--mono); font-size: 10px; letter-spacing:0.08em; text-transform:uppercase; opacity:0.5; margin-bottom:6px; display:block; }
+  .card h3{ font-family: var(--display); font-weight: 600; font-size: 20px; margin-bottom: 6px; }
+  .card p{ font-size: 13px; opacity: 0.6; margin-bottom: 14px; }
+  .card .price{ font-family: var(--mono); font-size: 14px; color: var(--burnt); font-weight:500; }
+
+  @media (max-width: 900px){ .grid{ grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 600px){ .grid{ grid-template-columns: 1fr; } }
+
+  /* ---------- product modal ---------- */
+  .modal-overlay{
+    position: fixed; inset:0; z-index: 100;
+    background: rgba(11,32,21,0.7);
+    display:none; align-items:center; justify-content:center;
+    padding: 24px;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal{
+    background: #FFFDF8;
+    width: 100%; max-width: 920px; max-height: 88vh;
+    overflow-y: auto;
+    display:grid; grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+  .modal-close{
+    position: absolute; top: 18px; right: 18px; z-index:2;
+    background: var(--ivory); border: 1px solid var(--line);
+    width: 34px; height: 34px; border-radius: 50%;
+    font-size: 16px; display:flex; align-items:center; justify-content:center;
+  }
+  .modal-close:hover{ border-color: var(--burnt); color: var(--burnt); }
+  .modal-visual{
+    aspect-ratio: 4/5;
+    position: relative;
+  }
+  .modal-thumbs{
+    display:flex; gap:8px; padding: 12px;
+    position:absolute; bottom:0; left:0; right:0;
+  }
+  .modal-thumbs div{
+    flex:1; aspect-ratio:1; border: 2px solid rgba(255,255,255,0.5);
+  }
+  .modal-info{ padding: 44px 40px; display:flex; flex-direction:column; }
+  .modal-info .cat{ font-family: var(--mono); font-size: 11px; text-transform:uppercase; letter-spacing:0.08em; color: var(--burnt); margin-bottom: 10px; }
+  .modal-info h3{ font-family: var(--display); font-weight: 600; font-size: 32px; margin-bottom: 10px; line-height:1.1; }
+  .modal-price{ font-family: var(--mono); font-size: 18px; margin-bottom: 22px; }
+  .modal-desc{ font-size: 15px; opacity: 0.78; margin-bottom: 28px; line-height:1.65; }
+  .modal-meta{ margin-bottom: 28px; }
+  .modal-meta div{ display:flex; justify-content:space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .modal-meta span:first-child{ opacity:0.55; font-family: var(--mono); text-transform:uppercase; font-size:11px; letter-spacing:0.06em; }
+
+  .size-row{ display:flex; gap:10px; margin-bottom: 30px; flex-wrap:wrap; }
+  .size-opt{
+    border: 1px solid var(--line); padding: 10px 16px;
+    font-family: var(--mono); font-size: 13px; background:#fff;
+    transition: all 0.15s;
+  }
+  .size-opt.selected, .size-opt:hover{ border-color: var(--forest-deep); background: var(--forest-deep); color: var(--ivory); }
+
+  .modal-actions{ margin-top: auto; display:flex; flex-direction:column; gap:10px; }
+  .btn-primary{
+    background: var(--forest-deep); color: var(--ivory);
+    padding: 16px 24px; text-align:center;
+    font-family: var(--mono); font-size: 13px; text-transform:uppercase; letter-spacing:0.08em;
+    border: none; transition: background 0.2s;
+  }
+  .btn-primary:hover{ background: var(--burnt); }
+  .btn-secondary{
+    background: none; border: 1px solid var(--ink);
+    padding: 15px 24px; text-align:center;
+    font-family: var(--mono); font-size: 13px; text-transform:uppercase; letter-spacing:0.08em;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover{ border-color: var(--burnt); color: var(--burnt); }
+
+  @media (max-width: 720px){
+    .modal{ grid-template-columns: 1fr; }
+    .modal-visual{ aspect-ratio: 4/3; }
+  }
+
+  /* ---------- CTA ---------- */
+  .cta{ background: var(--burnt); color: var(--forest-deep); padding: 100px 0; text-align:center; }
+  .cta h2{ font-family: var(--display); font-weight: 600; font-size: clamp(32px, 5vw, 58px); margin-bottom: 28px; }
+  .cta p{ font-size: 17px; opacity: 0.8; max-width: 46ch; margin: 0 auto 36px; }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    background: var(--forest-deep); color: var(--ivory);
+    padding: 16px 32px; font-family: var(--mono); font-size: 13px;
+    text-transform: uppercase; letter-spacing: 0.08em; border-radius: 2px;
+    transition: transform 0.2s ease, background 0.2s ease;
+    border: none;
+  }
+  .btn:hover{ background: var(--forest); transform: translateY(-2px); }
+
+  /* ---------- footer ---------- */
+  footer{ background: var(--forest-deep); color: var(--ivory); padding: 70px 0 30px; }
+  .footer-top{ display:grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 50px; padding-bottom: 50px; }
+  .footer-brand .logo{ color: var(--ivory); margin-bottom: 16px; }
+  .footer-brand p{ opacity:0.6; font-size:14px; max-width: 34ch; }
+  .footer-col h4{ font-family: var(--mono); font-size: 12px; text-transform:uppercase; letter-spacing:0.08em; opacity:0.55; margin-bottom: 18px; }
+  .footer-col a{ display:block; font-size: 14px; opacity: 0.78; margin-bottom: 12px; transition: opacity 0.2s; }
+  .footer-col a:hover{ opacity:1; color: var(--burnt-bright); }
+  .footer-bottom{
+    border-top: 1px solid rgba(243,236,221,0.12); padding-top: 24px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-family: var(--mono); font-size: 11px; opacity:0.5; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  @media (max-width: 700px){ .footer-top{ grid-template-columns: 1fr; gap: 32px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">SYN<span>TRA</span></div>
+    <div class="nav-links" id="navLinks">
+      <a href="#heritage">Heritage</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#store">Shop</a>
+      <button class="cart-btn" id="cartBtn">Order List <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">MENU</button>
+  </nav>
+</header>
+
+<!-- ================= BRAND WORLD ================= -->
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="eyebrow">West African Textile Language — Cut For Now</div>
+    <h1>Clothing that remembers <em>where it's from.</em></h1>
+    <div class="hero-sub">
+      <p>SYNTRA takes the dye patterns, proportions, and pride of West African cloth and builds it into garments for daily wear — not costume, not nostalgia. Just heritage, worn forward.</p>
+      <div class="hero-scroll">Scroll</div>
+    </div>
+  </div>
+</section>
+
+<div class="adire-rule"></div>
+
+<div class="strip">
+  <div class="strip-track">
+    <span>ADIRE-DYED</span><span>·</span><span>HAND-FINISHED</span><span>·</span><span>MADE TO ORDER</span><span>·</span><span>WHATSAPP CHECKOUT</span><span>·</span><span>WORLDWIDE SHIPPING</span><span>·</span>
+    <span>ADIRE-DYED</span><span>·</span><span>HAND-FINISHED</span><span>·</span><span>MADE TO ORDER</span><span>·</span><span>WHATSAPP CHECKOUT</span><span>·</span><span>WORLDWIDE SHIPPING</span><span>·</span>
+  </div>
+</div>
+
+<section class="philosophy" id="philosophy">
+  <div class="wrap">
+    <h2>Every piece starts with a pattern that already had a name.</h2>
+    <div class="philosophy-body">
+      <p>We don't design from a blank page. We design from cloth that's been dyed, folded, and worn for generations — then ask what it looks like on a Tuesday in 2026.</p>
+      <p>Each SYNTRA drop is small on purpose. We work with a limited number of dye batches per run, which means no two pieces from the same design are ever perfectly identical — the wax-resist pattern shifts slightly every time, the same way it always has.</p>
+      <div class="stat-row">
+        <div><strong>1-of-1</strong><span>Dye Variation Per Piece</span></div>
+        <div><strong>100%</strong><span>Made In West Africa</span></div>
+        <div><strong>&lt;50</strong><span>Units Per Drop</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="heritage" id="heritage">
+  <div class="wrap">
+    <div class="heritage-visual"></div>
+    <div class="heritage-text">
+      <div class="eyebrow" style="color:var(--burnt); opacity:1; margin-bottom:18px;">Where It Comes From</div>
+      <h2>Adire isn't a print. It's a decision made by hand, resisted by wax, and finished by dye.</h2>
+      <p>The pattern on a SYNTRA piece starts with cassava paste or wax, hand-applied to cloth before it ever meets a dye vat. Where the resist holds, the fabric stays pale. Where it doesn't, the indigo or rust takes over. Nothing about it is printed — every line is a choice someone made with their hands.</p>
+      <p>We work directly with dye houses instead of factories, which is slower and costs more. We think that's the point.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STORE WORLD ================= -->
+
+<section class="store" id="store">
+  <div class="wrap">
+    <div class="store-head">
+      <div>
+        <div class="eyebrow">The First Fold — Current Drop</div>
+        <h2>Shop The Collection</h2>
+      </div>
+      <div class="eyebrow" style="opacity:0.6;">6 Pieces — Limited Run</div>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="Tops">Tops</button>
+      <button class="filter-btn" data-filter="Bottoms">Bottoms</button>
+      <button class="filter-btn" data-filter="Accessories">Accessories</button>
+      <button class="filter-btn" data-filter="Sets">Sets</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- product detail modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <div class="modal-visual" id="modalVisual">
+      <div class="modal-thumbs" id="modalThumbs"></div>
+    </div>
+    <div class="modal-info">
+      <div class="cat" id="modalCat"></div>
+      <h3 id="modalName"></h3>
+      <div class="modal-price" id="modalPrice"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:12px; opacity:0.6;">Size</div>
+        <div class="size-row" id="modalSizes"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="addToOrder">Add To Order List</button>
+        <a class="btn-secondary" id="modalWhatsapp" href="#" target="_blank" rel="noopener">Ask About This Piece</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <h2>Ready when you are.</h2>
+    <p>Sizing, availability, and custom dye requests — all handled directly, no cart required.</p>
+    <button class="btn" id="mainWhatsapp">Message Us On WhatsApp →</button>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">SYN<span style="color:var(--burnt-bright);">TRA</span></div>
+        <p>Heritage-first apparel built from West African textile language, cut for the everyday.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#store">Current Drop</a>
+        <a href="#heritage">Our Process</a>
+        <a href="#contact">Order on WhatsApp</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Email</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SYNTRA. All Rights Reserved.</span>
+      <span>Made In West Africa</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------- WhatsApp number (edit this) ----------
+  const WHATSAPP_NUMBER = "234XXXXXXXXXX"; // replace with real number, no + or leading 0
+
+  // ---------- nav ----------
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // ---------- product data ----------
+  const products = [
+    {
+      id: 'origin-overshirt',
+      name: 'Origin Overshirt',
+      category: 'Tops',
+      price: 48000,
+      gradient: 'linear-gradient(135deg,#14301F,#0B2015)',
+      short: 'Boxy adire-dyed overshirt, raw hem finish.',
+      desc: 'A boxy, unlined overshirt cut from heavyweight cotton and hand-dyed using the adire wax-resist method. The raw hem and dropped shoulder are deliberate — this is built to be worn open, layered, or buttoned to the top.',
+      sizes: ['S','M','L','XL'],
+      meta: { Fabric: '100% Cotton', Dye: 'Indigo Wax-Resist', Fit: 'Boxy / Oversized', Origin: 'Abeokuta, Nigeria' }
+    },
+    {
+      id: 'midnight-wrapper-tee',
+      name: 'Midnight Wrapper Tee',
+      category: 'Tops',
+      price: 22000,
+      gradient: 'linear-gradient(135deg,#C1552E,#B4863A)',
+      short: 'Heavyweight cotton, indigo-to-rust gradient dye.',
+      desc: 'A heavyweight tee dip-dyed by hand so the gradient runs from deep indigo at the hem to burnt rust at the collar. No two shirts finish the fade exactly the same way.',
+      sizes: ['S','M','L','XL','XXL'],
+      meta: { Fabric: '220gsm Cotton', Dye: 'Gradient Dip-Dye', Fit: 'Regular', Origin: 'Abeokuta, Nigeria' }
+    },
+    {
+      id: 'grind-cargo',
+      name: 'Grind Cargo',
+      category: 'Bottoms',
+      price: 39500,
+      gradient: 'linear-gradient(135deg,#B4863A,#14301F)',
+      short: 'Utility trouser, adire pocket trim detail.',
+      desc: 'A straight-leg utility cargo in washed cotton twill, finished with adire-dyed trim along the cargo pockets. Built for movement, styled for the street.',
+      sizes: ['30','32','34','36','38'],
+      meta: { Fabric: 'Cotton Twill', Dye: 'Trim Accent Only', Fit: 'Straight Leg', Origin: 'Abeokuta, Nigeria' }
+    },
+    {
+      id: 'seal-bucket-hat',
+      name: 'Seal Bucket Hat',
+      category: 'Accessories',
+      price: 14000,
+      gradient: 'linear-gradient(135deg,#DE6A3E,#14301F)',
+      short: 'Reversible, hand-stitched wax print lining.',
+      desc: 'Reversible bucket hat — plain adire on one side, a bold wax print on the other. Hand-stitched brim, one size fits most.',
+      sizes: ['One Size'],
+      meta: { Fabric: 'Cotton / Wax Print', Dye: 'Reversible', Fit: 'One Size', Origin: 'Abeokuta, Nigeria' }
+    },
+    {
+      id: 'raglan-crewneck',
+      name: 'Raglan Crewneck',
+      category: 'Tops',
+      price: 31000,
+      gradient: 'linear-gradient(135deg,#0B2015,#C1552E)',
+      short: 'Contrast sleeve raglan, resist-dye chest panel.',
+      desc: 'Heavyweight raglan crewneck with contrast sleeves and a hand-resisted dye panel across the chest. Brushed interior for cooler evenings.',
+      sizes: ['S','M','L','XL'],
+      meta: { Fabric: '320gsm Fleece', Dye: 'Chest Panel Only', Fit: 'Regular', Origin: 'Abeokuta, Nigeria' }
+    },
+    {
+      id: 'full-fold-set',
+      name: 'Full Fold Set',
+      category: 'Sets',
+      price: 79000,
+      gradient: 'linear-gradient(135deg,#B4863A,#DE6A3E)',
+      short: 'Overshirt + trouser, matched dye batch.',
+      desc: 'The Origin Overshirt and a matching straight-leg trouser, cut from the same dye batch so the pattern lines up across the set. Sold together only.',
+      sizes: ['S','M','L','XL'],
+      meta: { Fabric: '100% Cotton', Dye: 'Matched Batch', Fit: 'Boxy Top / Straight Bottom', Origin: 'Abeokuta, Nigeria' }
+    }
+  ];
+
+  const fmt = n => '₦' + n.toLocaleString('en-NG');
+
+  // ---------- render grid ----------
+  const grid = document.getElementById('productGrid');
+  function renderGrid(filter){
+    filter = filter || 'all';
+    grid.innerHTML = '';
+    products
+      .filter(p => filter === 'all' || p.category === filter)
+      .forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML =
+          '<div class="card-swatch" style="background:' + p.gradient + ';"></div>' +
+          '<div class="card-body">' +
+            '<span class="cat">' + p.category + '</span>' +
+            '<h3>' + p.name + '</h3>' +
+            '<p>' + p.short + '</p>' +
+            '<div class="price">' + fmt(p.price) + '</div>' +
+          '</div>';
+        card.addEventListener('click', () => openModal(p.id));
+        grid.appendChild(card);
+      });
+  }
+  renderGrid();
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGrid(btn.dataset.filter);
+    });
+  });
+
+  // ---------- modal ----------
+  const overlay = document.getElementById('modalOverlay');
+  const modalVisual = document.getElementById('modalVisual');
+  const modalThumbs = document.getElementById('modalThumbs');
+  const modalCat = document.getElementById('modalCat');
+  const modalName = document.getElementById('modalName');
+  const modalPrice = document.getElementById('modalPrice');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalMeta = document.getElementById('modalMeta');
+  const modalSizes = document.getElementById('modalSizes');
+  const modalWhatsapp = document.getElementById('modalWhatsapp');
+  const addToOrderBtn = document.getElementById('addToOrder');
+
+  let currentProduct = null;
+  let selectedSize = null;
+
+  function openModal(id){
+    const p = products.find(x => x.id === id);
+    if(!p) return;
+    currentProduct = p;
+    selectedSize = null;
+
+    modalVisual.style.background = p.gradient;
+    modalThumbs.innerHTML = [1,2,3].map(() => '<div style="background:' + p.gradient + ';"></div>').join('');
+    modalCat.textContent = p.category;
+    modalName.textContent = p.name;
+    modalPrice.textContent = fmt(p.price);
+    modalDesc.textContent = p.desc;
+    modalMeta.innerHTML = Object.entries(p.meta).map(([k,v]) => '<div><span>' + k + '</span><span>' + v + '</span></div>').join('');
+    modalSizes.innerHTML = p.sizes.map(s => '<button class="size-opt" data-size="' + s + '">' + s + '</button>').join('');
+
+    modalSizes.querySelectorAll('.size-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        modalSizes.querySelectorAll('.size-opt').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedSize = btn.dataset.size;
+        updateWhatsappLink();
+      });
+    });
+
+    updateWhatsappLink();
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  overlay.addEventListener('click', e => { if(e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+  function updateWhatsappLink(){
+    if(!currentProduct) return;
+    const sizeText = selectedSize ? (', size ' + selectedSize) : '';
+    const msg = encodeURIComponent('Hi SYNTRA, I\'m interested in the ' + currentProduct.name + sizeText + ' (' + fmt(currentProduct.price) + ').');
+    modalWhatsapp.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + msg;
+  }
+
+  // ---------- order list (lightweight cart) ----------
+  let orderList = [];
+  const cartCount = document.getElementById('cartCount');
+  const cartBtn = document.getElementById('cartBtn');
+
+  addToOrderBtn.addEventListener('click', () => {
+    if(!currentProduct) return;
+    if(currentProduct.sizes[0] !== 'One Size' && !selectedSize){
+      addToOrderBtn.textContent = 'Pick A Size First';
+      setTimeout(() => addToOrderBtn.textContent = 'Add To Order List', 1400);
+      return;
+    }
+    orderList.push({ name: currentProduct.name, size: selectedSize || 'One Size', price: currentProduct.price });
+    cartCount.textContent = orderList.length;
+    addToOrderBtn.textContent = 'Added ✓';
+    setTimeout(() => addToOrderBtn.textContent = 'Add To Order List', 1200);
+  });
+
+  cartBtn.addEventListener('click', () => {
+    if(orderList.length === 0){
+      alert('Your order list is empty. Add a piece from the shop first.');
+      return;
+    }
+    const lines = orderList.map(i => '- ' + i.name + ' (' + i.size + ') — ' + fmt(i.price)).join('\n');
+    const total = orderList.reduce((sum, i) => sum + i.price, 0);
+    const msg = encodeURIComponent('Hi SYNTRA, I\'d like to order:\n' + lines + '\n\nTotal: ' + fmt(total));
+    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + msg, '_blank');
+  });
+
+  document.getElementById('mainWhatsapp').addEventListener('click', () => {
+    const msg = encodeURIComponent("Hi SYNTRA, I'd like to know more about the current drop.");
+    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + msg, '_blank');
+  });
+</script>
+
+</body>
+</html>
